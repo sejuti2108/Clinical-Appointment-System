@@ -22,3 +22,6 @@ def test_doctor_requires_name_and_specialty(service):
 def test_doctor_name_cannot_be_only_spaces(service):
     with pytest.raises(ValueError):
         service.add_doctor("   ", "Cardiology", "Mon,Wed")
+def test_doctor_requires_availability(service):
+    with pytest.raises(ValueError):
+        service.add_doctor("Dr. Hasan", "Cardiology", "")
