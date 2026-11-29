@@ -10,6 +10,9 @@ class DoctorService:
             raise ValueError("Name and specialty are required")
         if not specialty or not specialty.strip():
             raise ValueError("Name and specialty are required")
+        if not availability or not availability.strip():
+            raise ValueError("Availability is required")
         return self.repository.add(
             Doctor(name=name, specialty=specialty, availability=availability)
         )
+    
