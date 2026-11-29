@@ -27,3 +27,10 @@ def test_duplicate_phone_is_rejected(service):
     service.register("Rina Akter", "01711111111")
     with pytest.raises(ValueError):
         service.register("Someone Else", "01711111111")
+
+def test_search_by_name_finds_patient(service):
+    service.register("Rina Akter", "01711111111")
+    service.register("Karim Uddin", "01822222222")
+    results = service.search("Rina")
+    assert len(results) == 1
+    assert results[0].name == "Rina Akter"
