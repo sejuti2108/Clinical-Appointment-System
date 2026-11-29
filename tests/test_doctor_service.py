@@ -14,3 +14,8 @@ def test_add_doctor_returns_doctor_with_id(service):
     assert doctor.id is not None
     assert doctor.name == "Dr. Hasan"
     assert doctor.specialty == "Cardiology"
+def test_doctor_requires_name_and_specialty(service):
+    with pytest.raises(ValueError):
+        service.add_doctor("", "Cardiology", "Mon,Wed")
+    with pytest.raises(ValueError):
+        service.add_doctor("Dr. Hasan", "", "Mon,Wed")
