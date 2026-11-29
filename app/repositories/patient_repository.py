@@ -4,7 +4,7 @@ from app.models.patient import Patient
 
 class PatientRepository:
     def __init__(self, db_path="clinic.db"):
-        self.conn = sqlite3.connect(db_path)
+        self.conn = sqlite3.connect(db_path,check_same_thread=False)
         self.conn.execute(
             "CREATE TABLE IF NOT EXISTS patients ("
             "id INTEGER PRIMARY KEY AUTOINCREMENT, "
