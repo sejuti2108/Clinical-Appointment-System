@@ -20,3 +20,10 @@ class PatientRepository:
         self.conn.commit()
         patient.id = cur.lastrowid
         return patient
+
+    def search(self, term):
+        rows = self.conn.execute(
+            "SELECT id, name, phone FROM patients WHERE name LIKE ? OR phone LIKE ?",
+            (f"%{term}%", f"%{term}%"),
+        ).fetchall()
+        return [Patient(id=r[0], name=r[1], phone=r[2]) for r in rows]

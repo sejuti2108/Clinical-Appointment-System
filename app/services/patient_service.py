@@ -15,3 +15,6 @@ class PatientService:
             return self.repository.add(Patient(name=name, phone=phone))
         except sqlite3.IntegrityError:
             raise ValueError("Phone already registered")
+
+    def search(self, term):
+        return self.repository.search(term)
