@@ -1,36 +1,7 @@
-# Clinic Appointment System: Requirements
-
-## 1. Introduction
-(2-3 lines: what the system does and who uses it)
-
-## 2. Actors
-Receptionist, Doctor, Admin
-
-## 3. Functional Requirements
-| ID  | Module       | Requirement |
-|-----|--------------|-------------|
-| FR1 | Patient      | Register, edit and search patients |
-| FR2 | Doctor       | Add doctors with specialty and availability |
-| FR3 | Appointment  | Book, reschedule, cancel appointments |
-| FR4 | Appointment  | Prevent double-booking of a time slot |
-| FR5 | Billing      | Generate a bill for an appointment |
-| FR6 | Billing      | Accept cash, card or mobile banking payment |
-| FR7 | Notification | Send confirmation/cancellation by email or SMS |
-
-## 4. Non-Functional Requirements
-- Performance: pages load within 2 seconds
-- Persistence: data stored in SQLite
-- Extensibility: new payment method or notifier added without changing existing code
-- Testability: at least 80% coverage on the service layer
-- Usability: booking in 3 clicks or fewer
-- Maintainability: layered architecture
-
-## 5. User Stories
-(write 7-8 here)
-
-## 6. Use Case: Book Appointment
-Actor / Precondition / Main flow / Alternate flow / Postcondition
-
-## 7. Process Model
-Agile (Scrum-lite). Justification (4-5 lines) + rejected alternative: Waterfall.
-Sprint table.
+Introduction: "A web application for a small clinic. Receptionists register patients and doctors, book and cancel appointments without double-booking, bill patients, and send confirmations."
+User stories: use these three, and add acceptance criteria (they match your tests):
+As a receptionist, I want to register a patient, so that their details are saved. Criteria: name and phone required; duplicate phone rejected.
+As a receptionist, I want to book an appointment, so that the patient has a confirmed time. Criteria: slot required; cancelling frees the slot.
+As a receptionist, I want a taken slot to be blocked, so that a doctor is not double-booked. Criteria: same doctor and slot is rejected with a clear message.
+Use case Book Appointment: Actor: receptionist. Precondition: patient and doctor exist. Main flow: enter IDs and slot, system checks the slot, saves, shows "Booked". Alternate flow: slot taken, system shows "Slot already booked". Postcondition: appointment stored with status booked.
+Process model: Agile (Scrum-lite). Requirements can change (for example new payment methods), each module is a short sprint, and TDD and CI fit short iterations. Rejected: Waterfall, because it assumes fixed requirements and gives late feedback.
