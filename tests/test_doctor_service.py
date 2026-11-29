@@ -1,0 +1,16 @@
+import pytest
+from app.services.doctor_service import DoctorService
+from app.repositories.doctor_repository import DoctorRepository
+
+
+@pytest.fixture
+def service():
+    repo = DoctorRepository(":memory:")
+    return DoctorService(repo)
+
+
+def test_add_doctor_returns_doctor_with_id(service):
+    doctor = service.add_doctor("Dr. Hasan", "Cardiology", "Mon,Wed")
+    assert doctor.id is not None
+    assert doctor.name == "Dr. Hasan"
+    assert doctor.specialty == "Cardiology"
